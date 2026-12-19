@@ -265,7 +265,7 @@ const Hero = () => {
             variants={itemVariants}
             className="mt-6 text-gray-400 max-w-xl leading-relaxed"
           >
-            Computer Science and Engineering student passionate about
+            Computer Science and Engineering graduate passionate about
             building web applications using React, Django, and modern technologies.
           </motion.p>
 

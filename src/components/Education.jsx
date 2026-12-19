@@ -25,13 +25,13 @@ const education = [
     degree: "B.Sc. in Computer Science and Engineering",
     institution: "University of Asia Pacific",
     logo: uapLogo,
-    duration: "Jan 2023 - Present",
-    details: "CGPA: 3.93 / 4.00",
-    extra: "Expected Graduation: 2027",
-    awards: "5 VC Awards & 2 Dean's Awards",
+    duration: "Jan 2023 - Dec 2026",
+    details: "Final CGPA: 3.93 / 4.00",
+    extra: "Graduated: 2026 (8 semesters completed)",
+    awards: "6 VC Awards & 2 Dean's Awards",
     location: "Dhaka, Bangladesh",
-    achievements: ["VC Award (5 times)", "Dean's Award (2 times)", "Academic Excellence"],
-    status: "Ongoing"
+    achievements: ["VC Award (6 times)", "Dean's Award (2 times)", "Academic Excellence"],
+    status: "Completed"
   },
   {
     degree: "Higher Secondary Certificate (HSC)",

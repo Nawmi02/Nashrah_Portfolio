@@ -23,6 +23,20 @@ import {
 
 const projects = [
   {
+    title: "Dayleebit (Habit Builder)",
+    category: "Full-Stack App Development",
+    featured: true,
+    internship: true,
+    description:
+      "A habit-tracking app for building good habits and breaking bad ones, with scheduled reminders, daily progress, streaks, points/XP, badges and an analytics consistency heatmap.",
+    tech: ["Django REST Framework", "PostgreSQL", "Celery", "Redis", "React Native", "Expo", "TypeScript", "Docker"],
+    challenge:
+      "Delivering count-based scheduled reminders across devices, combining on-device notifications with server-side Celery Beat jobs, while keeping streaks and XP consistent.",
+    impact:
+      "Turned habit building into a rewarding routine through streaks, badges and analytics, running on mobile and web from a single Expo codebase.",
+    github: "https://github.com/Nawmi02/Habit-Builder"
+  },
+  {
     title: "RecyConnect",
     category: "Web Development",
     featured: true,
@@ -519,6 +533,18 @@ const Projects = () => {
                   >
                     <Star size={14} />
                     Featured
+                  </motion.span>
+                )}
+
+                {project.internship && (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ delay: 0.45 + index * 0.1 }}
+                    className="px-3 py-1 rounded-md bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 text-sm flex items-center gap-1"
+                  >
+                    <Layers size={14} />
+                    Internship Project
                   </motion.span>
                 )}
               </div>

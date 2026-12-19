@@ -17,10 +17,19 @@ import {
   CheckCircle,
   Crown,
   Flame,
-  Gem
+  Gem,
+  Briefcase
 } from "lucide-react";
 
 const certificates = [
+  {
+    title: "Certificate of Experience - Backend Web Development Intern",
+    issuer: "Eutropia IT",
+    image: "/certificates/eutropia.png",
+    category: "Internship",
+    icon: Briefcase,
+    gradient: "from-sky-500 to-indigo-500"
+  },
   {
     title: "Vice Chancellor's List Award",
     issuer: "University of Asia Pacific",

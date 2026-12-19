@@ -35,7 +35,7 @@ const About = () => {
       icon: <GraduationCap size={28} />,
       value: "3.93",
       label: "CGPA",
-      description: "Out of 4.00",
+      description: "Final, out of 4.00",
       gradient: "from-blue-500 to-cyan-400",
       bgGradient: "from-blue-500/10 to-cyan-400/10",
       emoji: "🎓"
@@ -60,7 +60,7 @@ const About = () => {
     },
     {
       icon: <Award size={28} />,
-      value: "7",
+      value: "8",
       label: "Awards",
       description: "Academic Achievements",
       gradient: "from-orange-500 to-yellow-400",
@@ -371,7 +371,7 @@ const About = () => {
               </motion.div>
 
               <p className="text-gray-300 leading-relaxed text-lg">
-                I am a Computer Science and Engineering student at
+                I am a Computer Science and Engineering graduate from
                 <span className="text-cyan-400 font-semibold"> University of Asia Pacific</span> 
                 {" "}with a strong interest in Software Development, Artificial Intelligence, Machine
                 Learning, and Deep Learning.
@@ -403,7 +403,7 @@ const About = () => {
                   <span className="text-cyan-400 font-semibold text-sm">Current Focus</span>
                 </div>
                 <p className="text-gray-300 leading-relaxed text-sm">
-                  Working on my undergraduate thesis on a real-time two way communication system of Bangla Sign Language using Computer Vision and Deep Learning.
+                  Seeking Master's opportunities in Computer Science and Engineering, and open to university lecturer roles, software or ML engineering positions, and internships.
                 </p>
               </motion.div>
 

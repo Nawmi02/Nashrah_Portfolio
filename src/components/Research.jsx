@@ -13,27 +13,46 @@ import {
   Radar,
   Activity,
   Network,
-  Zap
+  Zap,
+  BookOpen,
+  Users,
+  MapPin,
+  CalendarDays,
+  ExternalLink
 } from "lucide-react";
+
+const publications = [
+  {
+    title: "A Comparative Analysis of Skeleton-Based Word Level Bangla Sign Language Recognition Using Hybrid ST-GCN-Transformer on the BdSLW60 Dataset",
+    authors: ["Nashrah Zakir", "Md. Mizanur Rahman", "Lamia Akter Jesmin", "Prof. Dr. Nasima Begum"],
+    me: "Nashrah Zakir",
+    venue: "2026 29th International Conference on Computer and Information Technology (ICCIT)",
+    venueShort: "ICCIT 2026",
+    date: "18–20 December 2026",
+    location: "Cox's Bazar, Bangladesh",
+    status: "Accepted",
+    link: null, // add the IEEE Xplore / DOI link once published
+  },
+];
 
 const researchProjects = [
   {
     title: "A Real-Time Two-Way Communication System for Bangla Sign Language Using Deep Learning Based Gesture Recognition and Speech/Text-to-Sign Conversion",
-    category: "Deep Learning | Computer Vision",
-    description: "An ongoing research project focused on developing a real-time two-way Bangla Sign Language communication system using deep learning-based gesture recognition, sign-to-text/speech conversion, and speech/text-to-sign representation.",
-    technologies: ["MediaPipe", "I3D-CNN", "LSTM", "OpenCV", "PyTorch", "Python"],
-    status: "Ongoing Research",
+    category: "Deep Learning | Computer Vision | Mobile App",
+    description: "Undergraduate thesis (completed) that developed a real-time two-way Bangla Sign Language communication system: video-based sign recognition with I3D and Video Swin Transformer (Swin-T) models, sign-to-text/speech conversion, and speech/text-to-sign representation, delivered through a Flutter mobile app.",
+    technologies: ["I3D", "Video Swin-T", "Flutter", "PyTorch", "OpenCV", "Python"],
+    status: "Completed Thesis",
     icon: Brain,
     gradient: "from-purple-500 to-pink-500",
     bgGradient: "from-purple-500/10 to-pink-500/10",
   },
   {
-    title: "Student Performance Prediction System",
-    category: "Machine Learning | Data Analysis",
-    description: "A machine learning based academic project that predicts student performance using academic and behavioral data analysis techniques.",
-    technologies: ["Python", "Machine Learning", "Data Analysis"],
-    status: "Academic Project",
-    icon: Database,
+    title: "Skeleton-Based Word-Level Bangla Sign Language Recognition: ST-GCN vs Hybrid ST-GCN-Transformer",
+    category: "Deep Learning | Skeleton-Based Recognition",
+    description: "Compared a standalone ST-GCN with a hybrid ST-GCN-Transformer on the BdSLW60 dataset (60 word classes) using MediaPipe Holistic skeleton keypoints, under five-fold signer-independent cross-validation with three seeds. ST-GCN reached 63.14% ± 4.44% accuracy vs 51.67% ± 7.77% for the hybrid model, with 3.4× fewer parameters. Accepted at ICCIT 2026.",
+    technologies: ["ST-GCN", "Transformer", "MediaPipe", "PyTorch", "OpenCV", "Python"],
+    status: "Completed Research",
+    icon: Network,
     gradient: "from-blue-500 to-cyan-400",
     bgGradient: "from-blue-500/10 to-cyan-400/10",
   },
@@ -42,7 +61,7 @@ const researchProjects = [
     category: "Robotics | Embedded System",
     description: "An Arduino-based Autonomous Fire Fighting Robot designed to detect fire, scan the surrounding area, move using DC motors, aim the nozzle with a servo motor, and activate a 3–12V DC water pump through a relay module to extinguish small flames automatically.",
     technologies: ["Arduino", "Sensors", "Embedded C", "IoT"],
-    status: "Research Project",
+    status: "Completed Project",
     icon: Cpu,
     gradient: "from-red-500 to-orange-500",
     bgGradient: "from-red-500/10 to-orange-500/10",
@@ -362,6 +381,86 @@ const Research = () => {
           </motion.p>
         </motion.div>
 
+        {/* Publications */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.5, duration: 0.6 }}
+          className="mb-16"
+        >
+          <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
+            <span className="p-2 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+              <BookOpen className="w-5 h-5 text-emerald-400" />
+            </span>
+            Publications
+          </h3>
+
+          <div className="space-y-6">
+            {publications.map((pub) => (
+              <motion.div
+                key={pub.title}
+                whileHover={{ y: -4 }}
+                transition={{ type: "spring", stiffness: 300 }}
+                className="relative overflow-hidden rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-slate-900/80 to-slate-800/50 p-6 md:p-8 backdrop-blur-xl hover:border-emerald-400/40 transition-colors"
+              >
+                <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-cyan-400 to-emerald-400" />
+
+                <div className="flex flex-wrap items-center gap-3 mb-4">
+                  <span className="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+                    {pub.status}
+                  </span>
+                  <span className="px-3 py-1 text-xs font-semibold rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/20">
+                    {pub.venueShort}
+                  </span>
+                </div>
+
+                <h4 className="text-lg md:text-xl font-bold text-white leading-snug">
+                  {pub.title}
+                </h4>
+
+                <p className="mt-4 text-sm text-gray-400 flex items-start gap-2">
+                  <Users className="w-4 h-4 mt-0.5 text-purple-400 shrink-0" />
+                  <span>
+                    {pub.authors.map((a, i) => (
+                      <span key={a}>
+                        <span className={a === pub.me ? "text-white font-semibold" : ""}>{a}</span>
+                        {i < pub.authors.length - 1 && ", "}
+                      </span>
+                    ))}
+                  </span>
+                </p>
+
+                <p className="mt-2 text-sm text-gray-400 flex items-start gap-2">
+                  <BookOpen className="w-4 h-4 mt-0.5 text-cyan-400 shrink-0" />
+                  <span className="italic">{pub.venue}</span>
+                </p>
+
+                <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-500">
+                  <span className="flex items-center gap-2">
+                    <CalendarDays className="w-4 h-4 text-emerald-400" />
+                    {pub.date}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-orange-400" />
+                    {pub.location}
+                  </span>
+                </div>
+
+                {pub.link && (
+                  <a
+                    href={pub.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300"
+                  >
+                    View Paper <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
         {/* Research Cards */}
         <motion.div
           variants={containerVariants}
@@ -532,7 +631,7 @@ const Research = () => {
                     className="text-emerald-400/50 flex items-center gap-1"
                   >
                     <Activity className="w-3 h-3" />
-                    Active
+                    {research.status.startsWith("Completed") ? "Completed" : "Active"}
                   </motion.span>
                 </motion.div>
 
